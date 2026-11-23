@@ -14,20 +14,40 @@
       "team_label": "By:",
       "team_name": "Group 1",
       "members": [
-        { "name": "Razi Rachman W.", "role": "13523004" },
-        { "name": "William Andrian D. T.", "role": "13523006" },
-        { "name": "Steven Owen Liauw", "role": "13523103" }
+        {
+          "name": "Razi Rachman W.",
+          "role": "13523004"
+        },
+        {
+          "name": "William Andrian D. T.",
+          "role": "13523006"
+        },
+        {
+          "name": "Steven Owen Liauw",
+          "role": "13523103"
+        }
       ]
     },
-
-    { "type": "section", "title": "Problem & System Explanation" },
+    {
+      "type": "section",
+      "title": "Problem & System Explanation"
+    },
     {
       "type": "cards",
       "title": "Problem: Background",
       "cards": [
-        { "heading": "Phenomenon", "body": "US financial news headlines appear constantly and often mention several companies at once." },
-        { "heading": "Issue", "body": "Headlines often use a ticker (AAPL) instead of the full name, so the meaning can be ambiguous." },
-        { "heading": "Need", "body": "Reading thousands of headlines by hand is slow, so an automatic NLP pipeline is needed." }
+        {
+          "heading": "Phenomenon",
+          "body": "US financial news headlines appear constantly and often mention several companies at once."
+        },
+        {
+          "heading": "Issue",
+          "body": "Headlines often use a ticker (AAPL) instead of the full name, so the meaning can be ambiguous."
+        },
+        {
+          "heading": "Need",
+          "body": "Reading thousands of headlines by hand is slow, so an automatic NLP pipeline is needed."
+        }
       ],
       "callout": "One headline produces the **entity**, the **instrument type**, and the ==sentiment== (bearish to bullish) with confidence scores."
     },
@@ -36,10 +56,22 @@
       "title": "Problem: Three Connected Tasks",
       "subtitle": "The input of the system is one US financial news headline",
       "items": [
-        { "title": "Named Entity Recognition", "body": "Find company or instrument names and tickers, with their position in the headline." },
-        { "title": "Instrument Type Classification", "body": "Decide whether the entity is EQUITY, ETF, MUTUALFUND, or NONE." },
-        { "title": "Sentiment Analysis", "body": "Predict one of five levels, from strongly bearish to strongly bullish." },
-        { "title": "Output", "body": "One result per entity with a confidence score from each model and a flag for low scores." }
+        {
+          "title": "Named Entity Recognition",
+          "body": "Find company or instrument names and tickers, with their position in the headline."
+        },
+        {
+          "title": "Instrument Type Classification",
+          "body": "Decide whether the entity is EQUITY, ETF, MUTUALFUND, or NONE."
+        },
+        {
+          "title": "Sentiment Analysis",
+          "body": "Predict one of five levels, from strongly bearish to strongly bullish."
+        },
+        {
+          "title": "Output",
+          "body": "One result per entity with a confidence score from each model and a flag for low scores."
+        }
       ]
     },
     {
@@ -47,21 +79,53 @@
       "title": "System: Flow",
       "subtitle": "Three models are trained separately, then chained at inference",
       "steps": [
-        { "title": "Headline", "value": "Text", "caption": "letter case is kept" },
-        { "title": "NER", "value": "BERT cased", "caption": "5 BIO labels", "highlight": true },
-        { "title": "Instrument", "value": "BERT uncased", "caption": "4 classes" },
-        { "title": "Sentiment", "value": "FinBERT", "caption": "5 classes" },
-        { "title": "Output", "value": "JSON", "caption": "per entity" }
+        {
+          "title": "Headline",
+          "value": "Text",
+          "caption": "letter case is kept"
+        },
+        {
+          "title": "NER",
+          "value": "BERT cased",
+          "caption": "5 BIO labels",
+          "highlight": true
+        },
+        {
+          "title": "Instrument",
+          "value": "BERT uncased",
+          "caption": "4 classes"
+        },
+        {
+          "title": "Sentiment",
+          "value": "FinBERT",
+          "caption": "5 classes"
+        },
+        {
+          "title": "Output",
+          "value": "JSON",
+          "caption": "per entity"
+        }
       ],
       "outputs": [
-        { "from": 1, "text": "Entity, span, confidence" },
-        { "from": 2, "text": "Instrument type" },
-        { "from": 3, "text": "Sentiment label" }
+        {
+          "from": 1,
+          "text": "Entity, span, confidence"
+        },
+        {
+          "from": 2,
+          "text": "Instrument type"
+        },
+        {
+          "from": 3,
+          "text": "Sentiment label"
+        }
       ],
       "result": "One result per entity: **entity**, **instrument type**, ==sentiment== and confidence"
     },
-
-    { "type": "section", "title": "System Pipeline (BEAM Notation)" },
+    {
+      "type": "section",
+      "title": "System Pipeline (BEAM Notation)"
+    },
     {
       "type": "image",
       "title": "System Pipeline: BEAM Diagram",
@@ -73,23 +137,120 @@
       "type": "bullets",
       "title": "System Pipeline: BEAM Components",
       "items": [
-        { "title": "Data Preprocessing", "body": "Clean the text and keep letter case, punctuation, numbers, and tickers." },
-        { "title": "NER for Financial Entities", "body": "bert-base-cased is trained to tag names and tickers with BIO labels." },
-        { "title": "Financial Instrument Type Classifier", "body": "bert-base-uncased predicts EQUITY, ETF, MUTUALFUND, or NONE." },
-        { "title": "Financial Sentiment Analysis", "body": "FinBERT with a 5-class head predicts bearish to bullish sentiment." },
-        { "title": "Pipeline Inference", "body": "The three models run in order and return one row per entity." }
+        {
+          "title": "Data Preprocessing",
+          "body": "Clean the text and keep letter case, punctuation, numbers, and tickers."
+        },
+        {
+          "title": "NER for Financial Entities",
+          "body": "bert-base-cased is trained to tag names and tickers with BIO labels."
+        },
+        {
+          "title": "Financial Instrument Type Classifier",
+          "body": "bert-base-uncased predicts EQUITY, ETF, MUTUALFUND, or NONE."
+        },
+        {
+          "title": "Financial Sentiment Analysis",
+          "body": "FinBERT with a 5-class head predicts bearish to bullish sentiment."
+        },
+        {
+          "title": "Pipeline Inference",
+          "body": "The three models run in order and return one row per entity."
+        }
       ]
     },
-
-    { "type": "section", "title": "Model Explanation" },
+    {
+      "type": "section",
+      "title": "Model Explanation"
+    },
+    {
+      "type": "table",
+      "title": "Preprocessing",
+      "columns": [
+        {
+          "label": "Step",
+          "w": 2.2
+        },
+        {
+          "label": "What is done",
+          "w": 5.2
+        },
+        {
+          "label": "Why",
+          "w": 3.0
+        }
+      ],
+      "rows": [
+        {
+          "color": "primary",
+          "cells": [
+            "Text cleaning",
+            "Collapse whitespace, drop control characters and U+FFFD",
+            "Remove noise, keep character offsets"
+          ]
+        },
+        {
+          "color": "magenta",
+          "cells": [
+            "Kept as is",
+            "Letter case, punctuation, numbers, and tickers like $AAPL",
+            "Tickers are uppercase and carry meaning"
+          ]
+        },
+        {
+          "color": "cyan",
+          "cells": [
+            "Row filtering",
+            "Remove 6 ECNQUOTE and BOND rows",
+            "Too few examples to train or test"
+          ]
+        },
+        {
+          "color": "orange",
+          "cells": [
+            "Group split",
+            "Key = NFKC and casefold, 10 stratified group folds, seed 42",
+            "No duplicate headline across splits"
+          ]
+        },
+        {
+          "color": "green",
+          "cells": [
+            "Weak BIO labels",
+            "Regex match of names (legal suffix removed) and tickers, cashtag first",
+            "NER labels without manual annotation"
+          ]
+        },
+        {
+          "color": "gray",
+          "cells": [
+            "Model input",
+            "Checkpoint tokenizer, headline and entity as a text pair, max length 512 or 192",
+            "Entity-aware classifiers"
+          ]
+        }
+      ]
+    },
     {
       "type": "stats",
       "title": "Dataset: Statistical Information",
       "subtitle": "Stock News Sentiment, US financial headlines from May 28, 2009 to June 11, 2020",
       "stats": [
-        { "value": "251,248", "label": "headline rows", "caption": "source: Hugging Face ic-fspml" },
-        { "value": "6", "label": "rows removed", "caption": "5 ECNQUOTE and 1 BOND, too few to train" },
-        { "value": "7", "label": "columns per row", "caption": "ticker, name, type, sector, date, headline, label" }
+        {
+          "value": "251,248",
+          "label": "headline rows",
+          "caption": "source: Hugging Face ic-fspml"
+        },
+        {
+          "value": "6",
+          "label": "rows removed",
+          "caption": "5 ECNQUOTE and 1 BOND, too few to train"
+        },
+        {
+          "value": "7",
+          "label": "columns per row",
+          "caption": "ticker, name, type, sector, date, headline, label"
+        }
       ],
       "callout": "Duplicate headlines are grouped by a normalized key, so there is **no data leakage** between splits."
     },
@@ -98,20 +259,68 @@
       "title": "Dataset: Group-Based Split",
       "subtitle": "New 80/10/10 split of 251,242 rows, using 10 folds stratified by sentiment",
       "columns": [
-        { "label": "Split", "w": 2.6 },
-        { "label": "Rows", "w": 1.8, "align": "right" },
-        { "label": "Share", "w": 1.6, "align": "right" },
-        { "label": "Headline groups", "w": 2.2, "align": "right" }
+        {
+          "label": "Split",
+          "w": 2.6
+        },
+        {
+          "label": "Rows",
+          "w": 1.8,
+          "align": "right"
+        },
+        {
+          "label": "Share",
+          "w": 1.6,
+          "align": "right"
+        },
+        {
+          "label": "Headline groups",
+          "w": 2.2,
+          "align": "right"
+        }
       ],
       "rows": [
-        { "color": "primary", "cells": ["Train", "200,993", "80.0%", "145,430"] },
-        { "color": "magenta", "cells": ["Validation", "25,124", "10.0%", "18,190"] },
-        { "color": "cyan", "cells": ["Test", "25,125", "10.0%", "18,194"] }
+        {
+          "color": "primary",
+          "cells": [
+            "Train",
+            "200,993",
+            "80.0%",
+            "145,430"
+          ]
+        },
+        {
+          "color": "magenta",
+          "cells": [
+            "Validation",
+            "25,124",
+            "10.0%",
+            "18,190"
+          ]
+        },
+        {
+          "color": "cyan",
+          "cells": [
+            "Test",
+            "25,125",
+            "10.0%",
+            "18,194"
+          ]
+        }
       ],
       "stats": [
-        { "value": "251,242", "label": "rows used" },
-        { "value": "181,814", "label": "headline groups" },
-        { "value": "80/10/10", "label": "target ratio" }
+        {
+          "value": "251,242",
+          "label": "rows used"
+        },
+        {
+          "value": "181,814",
+          "label": "headline groups"
+        },
+        {
+          "value": "80/10/10",
+          "label": "target ratio"
+        }
       ]
     },
     {
@@ -119,15 +328,46 @@
       "title": "Dataset: Sentiment Label Distribution",
       "subtitle": "The training set has 200,993 rows and the classes are highly imbalanced",
       "left": [
-        { "type": "note", "color": "magenta", "text": "strongly bullish has only **351** training examples (0.17%)" },
-        { "type": "note", "color": "primary", "text": "Loss weight is **108.7** for strongly bullish and **0.55** for neutral" }
+        {
+          "type": "note",
+          "color": "magenta",
+          "text": "strongly bullish has only **351** training examples (0.17%)"
+        },
+        {
+          "type": "note",
+          "color": "primary",
+          "text": "Loss weight is **108.7** for strongly bullish and **0.55** for neutral"
+        }
       ],
       "chart": {
         "type": "bar",
         "title": "Training examples per label",
-        "labels": ["strongly bearish", "mildly bearish", "neutral", "mildly bullish", "strongly bullish"],
-        "series": [{ "name": "Training examples", "values": [5137, 35582, 72881, 87042, 351] }],
-        "colors": ["primary", "primary", "primary", "primary", "magenta"],
+        "labels": [
+          "strongly bearish",
+          "mildly bearish",
+          "neutral",
+          "mildly bullish",
+          "strongly bullish"
+        ],
+        "series": [
+          {
+            "name": "Training examples",
+            "values": [
+              5137,
+              35582,
+              72881,
+              87042,
+              351
+            ]
+          }
+        ],
+        "colors": [
+          "primary",
+          "primary",
+          "primary",
+          "primary",
+          "magenta"
+        ],
         "format": "#,##0"
       }
     },
@@ -136,15 +376,43 @@
       "title": "Dataset: Instrument Type Distribution",
       "subtitle": "Four classes remain after removing 6 rows",
       "left": [
-        { "type": "note", "color": "primary", "text": "**EQUITY** is 66% of the 251,242 rows" },
-        { "type": "note", "color": "magenta", "text": "**ETF** is the rarest, loss weight **3.40** vs **0.38** for EQUITY" }
+        {
+          "type": "note",
+          "color": "primary",
+          "text": "**EQUITY** is 66% of the 251,242 rows"
+        },
+        {
+          "type": "note",
+          "color": "magenta",
+          "text": "**ETF** is the rarest, loss weight **3.40** vs **0.38** for EQUITY"
+        }
       ],
       "chart": {
         "type": "bar",
         "title": "Rows per instrument type",
-        "labels": ["EQUITY", "ETF", "MUTUALFUND", "NONE"],
-        "series": [{ "name": "Rows", "values": [165629, 18464, 35133, 32016] }],
-        "colors": ["primary", "magenta", "primary", "primary"],
+        "labels": [
+          "EQUITY",
+          "ETF",
+          "MUTUALFUND",
+          "NONE"
+        ],
+        "series": [
+          {
+            "name": "Rows",
+            "values": [
+              165629,
+              18464,
+              35133,
+              32016
+            ]
+          }
+        ],
+        "colors": [
+          "primary",
+          "magenta",
+          "primary",
+          "primary"
+        ],
         "format": "#,##0"
       }
     },
@@ -152,26 +420,85 @@
       "type": "transform",
       "title": "Training Example: NER Labels",
       "subtitle": "Name and ticker columns are matched to the headline to build BIO labels",
-      "headers": ["Headline", "Token labels"],
+      "headers": [
+        "Headline",
+        "Token labels"
+      ],
       "rows": [
-        { "before": "$AAPL shares rise after strong quarterly results", "mark": ["$AAPL"], "label": "Cashtag", "after": "$AAPL = B-TICKER, rest O" },
-        { "before": "Tesla stock rises after earnings beat", "mark": ["Tesla"], "label": "Company name", "after": "Tesla = B-NAME, rest O" },
-        { "before": "Apple Inc. reports record sales", "mark": ["Apple Inc."], "label": "Legal suffix removed", "after": "Apple = B-NAME, Inc. = I-NAME" },
-        { "before": "Markets rally on Fed news", "mark": [], "label": "No match", "after": "all tokens = O" }
+        {
+          "before": "$AAPL shares rise after strong quarterly results",
+          "mark": [
+            "$AAPL"
+          ],
+          "label": "Cashtag",
+          "after": "$AAPL = B-TICKER, rest O"
+        },
+        {
+          "before": "Tesla stock rises after earnings beat",
+          "mark": [
+            "Tesla"
+          ],
+          "label": "Company name",
+          "after": "Tesla = B-NAME, rest O"
+        },
+        {
+          "before": "Apple Inc. reports record sales",
+          "mark": [
+            "Apple Inc."
+          ],
+          "label": "Legal suffix removed",
+          "after": "Apple = B-NAME, Inc. = I-NAME"
+        },
+        {
+          "before": "Markets rally on Fed news",
+          "mark": [],
+          "label": "No match",
+          "after": "all tokens = O"
+        }
       ]
     },
     {
       "type": "table",
       "title": "Training Example: Model Inputs",
       "columns": [
-        { "label": "Task", "w": 1.8 },
-        { "label": "Model input", "w": 5.2 },
-        { "label": "Target", "w": 2.8 }
+        {
+          "label": "Task",
+          "w": 1.8
+        },
+        {
+          "label": "Model input",
+          "w": 5.2
+        },
+        {
+          "label": "Target",
+          "w": 2.8
+        }
       ],
       "rows": [
-        { "color": "primary", "cells": ["NER", "Headline: $AAPL shares rise after strong quarterly results", "$AAPL = B-TICKER, rest O"] },
-        { "color": "magenta", "cells": ["Instrument", "Text pair: headline and entity $AAPL", "EQUITY"] },
-        { "color": "cyan", "cells": ["Sentiment", "Text pair: headline and Entity: $AAPL | Instrument type: EQUITY", "mildly bullish"] }
+        {
+          "color": "primary",
+          "cells": [
+            "NER",
+            "Headline: $AAPL shares rise after strong quarterly results",
+            "$AAPL = B-TICKER, rest O"
+          ]
+        },
+        {
+          "color": "magenta",
+          "cells": [
+            "Instrument",
+            "Text pair: headline and entity $AAPL",
+            "EQUITY"
+          ]
+        },
+        {
+          "color": "cyan",
+          "cells": [
+            "Sentiment",
+            "Text pair: headline and Entity: $AAPL | Instrument type: EQUITY",
+            "mildly bullish"
+          ]
+        }
       ],
       "banner": "Illustrative examples of each model's input format, not actual dataset rows."
     },
@@ -179,38 +506,160 @@
       "type": "table",
       "title": "Experimental Design",
       "columns": [
-        { "label": "Aspect", "w": 2.0 },
-        { "label": "NER", "w": 2.6 },
-        { "label": "Instrument", "w": 2.6 },
-        { "label": "Sentiment", "w": 2.6 }
+        {
+          "label": "Aspect",
+          "w": 2.0
+        },
+        {
+          "label": "NER",
+          "w": 2.6
+        },
+        {
+          "label": "Instrument",
+          "w": 2.6
+        },
+        {
+          "label": "Sentiment",
+          "w": 2.6
+        }
       ],
       "rows": [
-        { "cells": ["Base model", "bert-base-cased", "bert-base-uncased", "ProsusAI/finbert"] },
-        { "cells": ["Input", "headline", "headline and entity", "headline, entity, instrument type"] },
-        { "cells": ["Output", "5 BIO labels", "4 classes", "5 classes"] },
-        { "cells": ["Loss", "token cross-entropy", "weighted cross-entropy", "weighted cross-entropy"] },
-        { "cells": ["Model selection", "validation entity F1", "validation macro F1", "validation macro F1"] },
-        { "cells": ["Test metrics", "entity precision, recall, F1", "accuracy, macro F1, confusion matrix", "accuracy, macro F1, confusion matrix"] }
+        {
+          "cells": [
+            "Base model",
+            "bert-base-cased",
+            "bert-base-uncased",
+            "ProsusAI/finbert"
+          ]
+        },
+        {
+          "cells": [
+            "Input",
+            "headline",
+            "headline and entity",
+            "headline, entity, instrument type"
+          ]
+        },
+        {
+          "cells": [
+            "Output",
+            "5 BIO labels",
+            "4 classes",
+            "5 classes"
+          ]
+        },
+        {
+          "cells": [
+            "Loss",
+            "token cross-entropy",
+            "weighted cross-entropy",
+            "weighted cross-entropy"
+          ]
+        },
+        {
+          "cells": [
+            "Model selection",
+            "validation entity F1",
+            "validation macro F1",
+            "validation macro F1"
+          ]
+        },
+        {
+          "cells": [
+            "Test metrics",
+            "entity precision, recall, F1",
+            "accuracy, macro F1, confusion matrix",
+            "accuracy, macro F1, confusion matrix"
+          ]
+        }
       ]
     },
     {
       "type": "table",
       "title": "Experimental Setting",
       "columns": [
-        { "label": "Parameter", "w": 2.4 },
-        { "label": "NER", "w": 2.4 },
-        { "label": "Instrument", "w": 2.4 },
-        { "label": "Sentiment", "w": 2.4 }
+        {
+          "label": "Parameter",
+          "w": 2.4
+        },
+        {
+          "label": "NER",
+          "w": 2.4
+        },
+        {
+          "label": "Instrument",
+          "w": 2.4
+        },
+        {
+          "label": "Sentiment",
+          "w": 2.4
+        }
       ],
       "rows": [
-        { "cells": ["Training examples", "145,570", "203,229", "203,229"] },
-        { "cells": ["Max length", "512 tokens", "192 tokens", "192 tokens"] },
-        { "cells": ["Learning rate", "2e-5", "2e-5", "2e-5"] },
-        { "cells": ["Batch size", "16 train, 32 eval", "16 train, 32 eval", "16 train, 32 eval"] },
-        { "cells": ["Epochs", "3", "3", "3"] },
-        { "cells": ["Optimizer", "AdamW, decay 0.01", "AdamW, decay 0.01", "AdamW, decay 0.01"] },
-        { "cells": ["Training steps", "27,297", "38,106", "38,106"] },
-        { "cells": ["Training time", "about 44 min", "about 63 min", "about 62 min"] }
+        {
+          "cells": [
+            "Training examples",
+            "145,570",
+            "203,229",
+            "203,229"
+          ]
+        },
+        {
+          "cells": [
+            "Max length",
+            "512 tokens",
+            "192 tokens",
+            "192 tokens"
+          ]
+        },
+        {
+          "cells": [
+            "Learning rate",
+            "2e-5",
+            "2e-5",
+            "2e-5"
+          ]
+        },
+        {
+          "cells": [
+            "Batch size",
+            "16 train, 32 eval",
+            "16 train, 32 eval",
+            "16 train, 32 eval"
+          ]
+        },
+        {
+          "cells": [
+            "Epochs",
+            "3",
+            "3",
+            "3"
+          ]
+        },
+        {
+          "cells": [
+            "Optimizer",
+            "AdamW, decay 0.01",
+            "AdamW, decay 0.01",
+            "AdamW, decay 0.01"
+          ]
+        },
+        {
+          "cells": [
+            "Training steps",
+            "27,297",
+            "38,106",
+            "38,106"
+          ]
+        },
+        {
+          "cells": [
+            "Training time",
+            "about 44 min",
+            "about 63 min",
+            "about 62 min"
+          ]
+        }
       ]
     },
     {
@@ -218,9 +667,18 @@
       "title": "Experimental Result: NER",
       "subtitle": "Entity-level evaluation on the test split, span and type must match exactly",
       "stats": [
-        { "value": "0.866", "label": "Precision" },
-        { "value": "0.854", "label": "Recall" },
-        { "value": "0.860", "label": "Entity F1" }
+        {
+          "value": "0.866",
+          "label": "Precision"
+        },
+        {
+          "value": "0.854",
+          "label": "Recall"
+        },
+        {
+          "value": "0.860",
+          "label": "Entity F1"
+        }
       ],
       "callout": "Trained for **27,297 steps** (3 epochs, about 44 minutes) on **145,570** training headlines."
     },
@@ -229,22 +687,87 @@
       "title": "Experimental Result: Instrument Type",
       "subtitle": "Test split: 25,435 headline and entity examples",
       "columns": [
-        { "label": "Class", "w": 2.4 },
-        { "label": "Precision", "w": 1.5, "align": "right" },
-        { "label": "Recall", "w": 1.5, "align": "right" },
-        { "label": "F1", "w": 1.5, "align": "right" },
-        { "label": "Support", "w": 1.5, "align": "right" }
+        {
+          "label": "Class",
+          "w": 2.4
+        },
+        {
+          "label": "Precision",
+          "w": 1.5,
+          "align": "right"
+        },
+        {
+          "label": "Recall",
+          "w": 1.5,
+          "align": "right"
+        },
+        {
+          "label": "F1",
+          "w": 1.5,
+          "align": "right"
+        },
+        {
+          "label": "Support",
+          "w": 1.5,
+          "align": "right"
+        }
       ],
       "rows": [
-        { "color": "primary", "cells": ["EQUITY", "0.9988", "0.9991", "0.9990", "16,833"] },
-        { "color": "magenta", "cells": ["ETF", "0.9967", "0.9928", "0.9947", "1,802"], "highlight": true },
-        { "color": "cyan", "cells": ["MUTUALFUND", "0.9961", "0.9947", "0.9954", "3,594"] },
-        { "color": "gray", "cells": ["NONE", "0.9969", "0.9991", "0.9980", "3,206"] }
+        {
+          "color": "primary",
+          "cells": [
+            "EQUITY",
+            "0.9988",
+            "0.9991",
+            "0.9990",
+            "16,833"
+          ]
+        },
+        {
+          "color": "magenta",
+          "cells": [
+            "ETF",
+            "0.9967",
+            "0.9928",
+            "0.9947",
+            "1,802"
+          ],
+          "highlight": true
+        },
+        {
+          "color": "cyan",
+          "cells": [
+            "MUTUALFUND",
+            "0.9961",
+            "0.9947",
+            "0.9954",
+            "3,594"
+          ]
+        },
+        {
+          "color": "gray",
+          "cells": [
+            "NONE",
+            "0.9969",
+            "0.9991",
+            "0.9980",
+            "3,206"
+          ]
+        }
       ],
       "stats": [
-        { "value": "0.998", "label": "accuracy" },
-        { "value": "0.9968", "label": "macro F1" },
-        { "value": "0.997", "label": "macro precision" }
+        {
+          "value": "0.998",
+          "label": "accuracy"
+        },
+        {
+          "value": "0.9968",
+          "label": "macro F1"
+        },
+        {
+          "value": "0.997",
+          "label": "macro precision"
+        }
       ]
     },
     {
@@ -252,16 +775,51 @@
       "title": "Experimental Result: Sentiment",
       "subtitle": "F1 per class on the test split (25,435 examples)",
       "left": [
-        { "type": "note", "color": "primary", "text": "Accuracy **0.877** and Macro F1 **0.720**" },
-        { "type": "note", "color": "magenta", "text": "**strongly bullish** F1 is only 0.38 (45 test examples)" },
-        { "type": "note", "color": "magenta", "text": "**strongly bearish** F1 is 0.60 (657 test examples)" }
+        {
+          "type": "note",
+          "color": "primary",
+          "text": "Accuracy **0.877** and Macro F1 **0.720**"
+        },
+        {
+          "type": "note",
+          "color": "magenta",
+          "text": "**strongly bullish** F1 is only 0.38 (45 test examples)"
+        },
+        {
+          "type": "note",
+          "color": "magenta",
+          "text": "**strongly bearish** F1 is 0.60 (657 test examples)"
+        }
       ],
       "chart": {
         "type": "column",
         "title": "F1 per class",
-        "labels": ["strongly bearish", "mildly bearish", "neutral", "mildly bullish", "strongly bullish"],
-        "series": [{ "name": "F1", "values": [0.5986, 0.8264, 0.885, 0.9087, 0.3797] }],
-        "colors": ["magenta", "primary", "primary", "primary", "magenta"],
+        "labels": [
+          "strongly bearish",
+          "mildly bearish",
+          "neutral",
+          "mildly bullish",
+          "strongly bullish"
+        ],
+        "series": [
+          {
+            "name": "F1",
+            "values": [
+              0.5986,
+              0.8264,
+              0.885,
+              0.9087,
+              0.3797
+            ]
+          }
+        ],
+        "colors": [
+          "magenta",
+          "primary",
+          "primary",
+          "primary",
+          "magenta"
+        ],
         "format": "0.00",
         "min": 0,
         "max": 1
@@ -272,19 +830,94 @@
       "title": "Error Analysis: Sentiment Confusion Matrix",
       "subtitle": "Rows are true labels and columns are predictions on the test split",
       "columns": [
-        { "label": "True label", "w": 2.4 },
-        { "label": "Strong bear", "w": 1.5, "align": "right" },
-        { "label": "Mild bear", "w": 1.5, "align": "right" },
-        { "label": "Neutral", "w": 1.5, "align": "right" },
-        { "label": "Mild bull", "w": 1.5, "align": "right" },
-        { "label": "Strong bull", "w": 1.5, "align": "right" }
+        {
+          "label": "True label",
+          "w": 2.4
+        },
+        {
+          "label": "Strong bear",
+          "w": 1.5,
+          "align": "right"
+        },
+        {
+          "label": "Mild bear",
+          "w": 1.5,
+          "align": "right"
+        },
+        {
+          "label": "Neutral",
+          "w": 1.5,
+          "align": "right"
+        },
+        {
+          "label": "Mild bull",
+          "w": 1.5,
+          "align": "right"
+        },
+        {
+          "label": "Strong bull",
+          "w": 1.5,
+          "align": "right"
+        }
       ],
       "rows": [
-        { "color": "magenta", "cells": ["strongly bearish", "384", "226", "23", "20", "4"], "highlight": true },
-        { "color": "primary", "cells": ["mildly bearish", "193", "3,771", "284", "268", "2"] },
-        { "color": "gray", "cells": ["neutral", "31", "346", "8,074", "711", "1"] },
-        { "color": "cyan", "cells": ["mildly bullish", "17", "264", "702", "10,057", "12"] },
-        { "color": "orange", "cells": ["strongly bullish", "1", "1", "0", "28", "15"], "highlight": true }
+        {
+          "color": "magenta",
+          "cells": [
+            "strongly bearish",
+            "384",
+            "226",
+            "23",
+            "20",
+            "4"
+          ],
+          "highlight": true
+        },
+        {
+          "color": "primary",
+          "cells": [
+            "mildly bearish",
+            "193",
+            "3,771",
+            "284",
+            "268",
+            "2"
+          ]
+        },
+        {
+          "color": "gray",
+          "cells": [
+            "neutral",
+            "31",
+            "346",
+            "8,074",
+            "711",
+            "1"
+          ]
+        },
+        {
+          "color": "cyan",
+          "cells": [
+            "mildly bullish",
+            "17",
+            "264",
+            "702",
+            "10,057",
+            "12"
+          ]
+        },
+        {
+          "color": "orange",
+          "cells": [
+            "strongly bullish",
+            "1",
+            "1",
+            "0",
+            "28",
+            "15"
+          ],
+          "highlight": true
+        }
       ]
     },
     {
@@ -292,32 +925,108 @@
       "title": "Error Analysis: Instrument Confusion Matrix",
       "subtitle": "Rows are true labels and columns are predictions on the test split",
       "columns": [
-        { "label": "True label", "w": 2.6 },
-        { "label": "EQUITY", "w": 1.8, "align": "right" },
-        { "label": "ETF", "w": 1.8, "align": "right" },
-        { "label": "MUTUALFUND", "w": 2.0, "align": "right" },
-        { "label": "NONE", "w": 1.8, "align": "right" }
+        {
+          "label": "True label",
+          "w": 2.6
+        },
+        {
+          "label": "EQUITY",
+          "w": 1.8,
+          "align": "right"
+        },
+        {
+          "label": "ETF",
+          "w": 1.8,
+          "align": "right"
+        },
+        {
+          "label": "MUTUALFUND",
+          "w": 2.0,
+          "align": "right"
+        },
+        {
+          "label": "NONE",
+          "w": 1.8,
+          "align": "right"
+        }
       ],
       "rows": [
-        { "color": "primary", "cells": ["EQUITY", "16,818", "5", "8", "2"] },
-        { "color": "magenta", "cells": ["ETF", "8", "1,789", "4", "1"] },
-        { "color": "cyan", "cells": ["MUTUALFUND", "11", "1", "3,575", "7"] },
-        { "color": "gray", "cells": ["NONE", "1", "0", "2", "3,203"] }
+        {
+          "color": "primary",
+          "cells": [
+            "EQUITY",
+            "16,818",
+            "5",
+            "8",
+            "2"
+          ]
+        },
+        {
+          "color": "magenta",
+          "cells": [
+            "ETF",
+            "8",
+            "1,789",
+            "4",
+            "1"
+          ]
+        },
+        {
+          "color": "cyan",
+          "cells": [
+            "MUTUALFUND",
+            "11",
+            "1",
+            "3,575",
+            "7"
+          ]
+        },
+        {
+          "color": "gray",
+          "cells": [
+            "NONE",
+            "1",
+            "0",
+            "2",
+            "3,203"
+          ]
+        }
       ],
       "stats": [
-        { "value": "50", "label": "wrong examples" },
-        { "value": "0.2%", "label": "error rate" },
-        { "value": "11", "label": "MUTUALFUND to EQUITY" }
+        {
+          "value": "50",
+          "label": "wrong examples"
+        },
+        {
+          "value": "0.2%",
+          "label": "error rate"
+        },
+        {
+          "value": "11",
+          "label": "MUTUALFUND to EQUITY"
+        }
       ]
     },
     {
       "type": "bullets",
       "title": "Error Analysis: Findings",
       "items": [
-        { "title": "Extreme classes are confused with their neighbors", "body": "226 of 657 strongly bearish (34%) are predicted as mildly bearish. 28 of 45 strongly bullish (62%) are predicted as mildly bullish." },
-        { "title": "The neutral and mildly bullish boundary is blurry", "body": "711 neutral are predicted as mildly bullish and 702 mildly bullish as neutral, the largest error counts in sentiment." },
-        { "title": "Instrument type has almost no errors", "body": "Only 50 of 25,435 examples are wrong, most often MUTUALFUND predicted as EQUITY (11 cases)." },
-        { "title": "NER misses some mentions", "body": "Recall is 0.854 vs precision 0.866. In the master notebook, \"AAPL shares rise...\" without a $ returned no entity." }
+        {
+          "title": "Extreme classes are confused with their neighbors",
+          "body": "226 of 657 strongly bearish (34%) are predicted as mildly bearish. 28 of 45 strongly bullish (62%) are predicted as mildly bullish."
+        },
+        {
+          "title": "The neutral and mildly bullish boundary is blurry",
+          "body": "711 neutral are predicted as mildly bullish and 702 mildly bullish as neutral, the largest error counts in sentiment."
+        },
+        {
+          "title": "Instrument type has almost no errors",
+          "body": "Only 50 of 25,435 examples are wrong, most often MUTUALFUND predicted as EQUITY (11 cases)."
+        },
+        {
+          "title": "NER misses some mentions",
+          "body": "Recall is 0.854 vs precision 0.866. In the master notebook, \"AAPL shares rise...\" without a $ returned no entity."
+        }
       ]
     },
     {
