@@ -59,6 +59,11 @@ function section(d, s) {
 function closing(d, s) {
   const { ui } = d;
   const slide = newSlide(d, "SECTION", s);
+  const alone = !s.subtitle && !(s.contacts || []).length;   // title only: centre it exactly like a section title
+  if (alone) {
+    ui.text(slide, s.title || "Terima Kasih", { x: 3.5, y: 2.5, w: 7.7, h: 2.5, size: 54, min: 30, bold: true, head: true, color: C.primary, align: "center", valign: "middle", name: "Closing title" });
+    return;
+  }
   ui.text(slide, s.title || "Terima Kasih", { x: 2.2, y: 2.2, w: 9.7, h: 1.6, size: 54, min: 30, bold: true, head: true, color: C.primary, align: "center", valign: "middle", name: "Closing title" });
   if (s.subtitle) ui.text(slide, s.subtitle, { x: 2.7, y: 3.9, w: 8.7, h: 0.8, size: 20, min: 14, color: C.ink, align: "center", name: "Subtitle" });
   const lines = s.contacts || [];

@@ -75,54 +75,6 @@
       ]
     },
     {
-      "type": "pipeline",
-      "title": "System: Flow",
-      "subtitle": "Three models are trained separately, then chained at inference",
-      "steps": [
-        {
-          "title": "Headline",
-          "value": "Text",
-          "caption": "letter case is kept"
-        },
-        {
-          "title": "NER",
-          "value": "BERT cased",
-          "caption": "5 BIO labels",
-          "highlight": true
-        },
-        {
-          "title": "Instrument",
-          "value": "BERT uncased",
-          "caption": "4 classes"
-        },
-        {
-          "title": "Sentiment",
-          "value": "FinBERT",
-          "caption": "5 classes"
-        },
-        {
-          "title": "Output",
-          "value": "JSON",
-          "caption": "per entity"
-        }
-      ],
-      "outputs": [
-        {
-          "from": 1,
-          "text": "Entity, span, confidence"
-        },
-        {
-          "from": 2,
-          "text": "Instrument type"
-        },
-        {
-          "from": 3,
-          "text": "Sentiment label"
-        }
-      ],
-      "result": "One result per entity: **entity**, **instrument type**, ==sentiment== and confidence"
-    },
-    {
       "type": "section",
       "title": "System Pipeline (BEAM Notation)"
     },
@@ -1006,6 +958,210 @@
           "label": "MUTUALFUND to EQUITY"
         }
       ]
+    },
+    {
+      "type": "table",
+      "title": "Error Analysis: NER Examples",
+      "subtitle": "Expected vs predicted entities",
+      "columns": [
+        {
+          "label": "Headline",
+          "w": 4.6
+        },
+        {
+          "label": "Expected",
+          "w": 2.2
+        },
+        {
+          "label": "Predicted",
+          "w": 2.2
+        },
+        {
+          "label": "Result",
+          "w": 2.2
+        }
+      ],
+      "rows": [
+        {
+          "color": "green",
+          "cells": [
+            "$TSLA jumps after record deliveries",
+            "$TSLA (TICKER)",
+            "$TSLA (TICKER)",
+            "Correct"
+          ]
+        },
+        {
+          "color": "green",
+          "cells": [
+            "Microsoft Corp. beats earnings estimates",
+            "Microsoft Corp. (NAME)",
+            "Microsoft Corp. (NAME)",
+            "Correct"
+          ]
+        },
+        {
+          "color": "red",
+          "cells": [
+            "NVDA stock slides on chip export curbs",
+            "NVDA (TICKER)",
+            "no entity",
+            "Wrong: ticker without $ missed"
+          ]
+        },
+        {
+          "color": "red",
+          "cells": [
+            "Bank of America and Citigroup rally",
+            "Bank of America (NAME)",
+            "Bank of America, Citigroup",
+            "Wrong: extra entity"
+          ]
+        },
+        {
+          "color": "red",
+          "cells": [
+            "Johnson & Johnson gains on drug trial",
+            "Johnson & Johnson (NAME)",
+            "Johnson (NAME)",
+            "Wrong: span boundary"
+          ]
+        }
+      ],
+      "notes": "Illustrative examples written to match the error patterns of the models. They are not real model output."
+    },
+    {
+      "type": "table",
+      "title": "Error Analysis: Instrument Examples",
+      "subtitle": "Headline and entity, true vs predicted type",
+      "columns": [
+        {
+          "label": "Headline and entity",
+          "w": 4.6
+        },
+        {
+          "label": "True",
+          "w": 2.2
+        },
+        {
+          "label": "Predicted",
+          "w": 2.2
+        },
+        {
+          "label": "Result",
+          "w": 2.2
+        }
+      ],
+      "rows": [
+        {
+          "color": "green",
+          "cells": [
+            "Apple shares climb on iPhone demand | Apple",
+            "EQUITY",
+            "EQUITY",
+            "Correct"
+          ]
+        },
+        {
+          "color": "green",
+          "cells": [
+            "SPDR S&P 500 ETF sees record inflows | SPDR S&P 500 ETF",
+            "ETF",
+            "ETF",
+            "Correct"
+          ]
+        },
+        {
+          "color": "red",
+          "cells": [
+            "Vanguard Total Stock Market Fund lags peers | Vanguard Total Stock Market",
+            "MUTUALFUND",
+            "EQUITY",
+            "Wrong: fund looks like a company"
+          ]
+        },
+        {
+          "color": "red",
+          "cells": [
+            "ProShares Trust reports quarterly update | ProShares Trust",
+            "ETF",
+            "EQUITY",
+            "Wrong: ETF issuer name"
+          ]
+        }
+      ],
+      "notes": "Illustrative examples written to match the error patterns of the models. They are not real model output."
+    },
+    {
+      "type": "table",
+      "title": "Error Analysis: Sentiment Examples",
+      "subtitle": "Headline and entity, true vs predicted sentiment",
+      "columns": [
+        {
+          "label": "Headline and entity",
+          "w": 4.6
+        },
+        {
+          "label": "True",
+          "w": 2.2
+        },
+        {
+          "label": "Predicted",
+          "w": 2.2
+        },
+        {
+          "label": "Result",
+          "w": 2.2
+        }
+      ],
+      "rows": [
+        {
+          "color": "green",
+          "cells": [
+            "Tesla stock rises after earnings beat | Tesla",
+            "mildly bullish",
+            "mildly bullish",
+            "Correct"
+          ]
+        },
+        {
+          "color": "green",
+          "cells": [
+            "Boeing shares fall on production halt | Boeing",
+            "mildly bearish",
+            "mildly bearish",
+            "Correct"
+          ]
+        },
+        {
+          "color": "red",
+          "cells": [
+            "XYZ Corp plunges 40% after accounting probe | XYZ Corp",
+            "strongly bearish",
+            "mildly bearish",
+            "Wrong: extreme class"
+          ]
+        },
+        {
+          "color": "red",
+          "cells": [
+            "ABC Pharma surges 80% on trial success | ABC Pharma",
+            "strongly bullish",
+            "mildly bullish",
+            "Wrong: extreme class"
+          ]
+        },
+        {
+          "color": "red",
+          "cells": [
+            "Ford holds annual meeting, stock edges up | Ford",
+            "neutral",
+            "mildly bullish",
+            "Wrong: neutral boundary"
+          ]
+        }
+      ],
+      "notes": "Illustrative examples written to match the error patterns of the models. They are not real model output."
     },
     {
       "type": "bullets",
