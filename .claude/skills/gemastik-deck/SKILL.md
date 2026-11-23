@@ -39,8 +39,9 @@ Slide types and fields (code in `scripts/lib/layouts/*.js` is the source of trut
 - `chips`: examples[{tag,text,result:{label,style}}], groups[{title,chips[]}], stat{value,text}
 - `flow`: lanes[{badge,offset,steps[{label,title,sub,highlight}]}], links[{from:[lane,step],to:[lane,step],label}]
 - `mapping`: headers[3], rows[{id,sub,from:{text,color},to:{text,color},swap}]
+- `step_cards`: steps[{title,desc,before,after,mark[]}], cols (numbered steps, each with an In and Out example)
 - `profile_cards`: cards[{tag,flag,title,value,unit,progress,caption,quote,color,highlight}]
-- `compare_chart`: left[{type:vector|quote|image|note,...}], chart, callout?, footnote? | `score`: chart, steps[{label,text}], callout?
+- `compare_chart` (chart on the left, notes on the right): left[{type:vector|quote|image|note,...}], chart, callout?, footnote? | `score`: chart, steps[{label,text}], callout?
   - chart: {type: bar|column|line|pie|doughnut, title, labels[], series[{name,values[]}], colors?, highlight?, format?, reference?{value,label}, min?, max?}
 - `task_overview`: left{heading,subtitle,card{tag,date,text,question,options[{label,color,selected}],hint},footer{text,pill}}, right{heading,subtitle,grid[{title,color,items[],more,selected}],note}
 

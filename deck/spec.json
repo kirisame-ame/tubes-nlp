@@ -184,6 +184,129 @@
       ]
     },
     {
+      "type": "step_cards",
+      "title": "Preprocessing: Step by Step",
+      "cols": 3,
+      "steps": [
+        {
+          "title": "Clean text",
+          "desc": "Collapse extra spaces, drop control characters",
+          "before": "Tesla   stock rises after earnings beat�",
+          "mark": [
+            "   ",
+            "�"
+          ],
+          "after": "Tesla stock rises after earnings beat"
+        },
+        {
+          "title": "Keep the signals",
+          "desc": "Keep letter case, punctuation, numbers, and $ tickers",
+          "before": "$AAPL jumps 5% after Q3 beat",
+          "mark": [],
+          "after": "$AAPL jumps 5% after Q3 beat"
+        },
+        {
+          "title": "Filter rows",
+          "desc": "Remove the 6 rows typed ECNQUOTE or BOND",
+          "before": "251,248 rows",
+          "mark": [],
+          "after": "251,242 rows (6 removed)"
+        },
+        {
+          "title": "Group and split",
+          "desc": "Normalize with NFKC and casefold, then split by group",
+          "before": "Tesla stock rises, TESLA Stock Rises",
+          "mark": [],
+          "after": "same key, same split"
+        },
+        {
+          "title": "Weak BIO labels",
+          "desc": "Match names (no legal suffix) and tickers",
+          "before": "Apple Inc. reports record sales",
+          "mark": [
+            "Apple Inc."
+          ],
+          "after": "Apple = B-NAME, Inc. = I-NAME"
+        },
+        {
+          "title": "Model input",
+          "desc": "Tokenize the headline and entity as a text pair",
+          "before": "Tesla stock rises | Tesla",
+          "mark": [],
+          "after": "[CLS] headline [SEP] Tesla [SEP]"
+        }
+      ],
+      "flow": true
+    },
+    {
+      "type": "table",
+      "title": "Preprocessing: Not Used",
+      "columns": [
+        {
+          "label": "Not used",
+          "w": 2.6
+        },
+        {
+          "label": "What happens instead",
+          "w": 3.9
+        },
+        {
+          "label": "Why",
+          "w": 4.3
+        }
+      ],
+      "rows": [
+        {
+          "color": "red",
+          "cells": [
+            "Lowercasing",
+            "Letter case is kept in the text",
+            "Uppercase tickers and names signal entities for the cased NER model"
+          ]
+        },
+        {
+          "color": "red",
+          "cells": [
+            "Punctuation removal",
+            "Punctuation is kept",
+            "$ marks a cashtag, and marks like % and . carry meaning"
+          ]
+        },
+        {
+          "color": "red",
+          "cells": [
+            "Number removal",
+            "Numbers are kept",
+            "Figures like 5% or Q3 carry sentiment signals"
+          ]
+        },
+        {
+          "color": "red",
+          "cells": [
+            "Stopword removal and stemming",
+            "Full words go to the tokenizer",
+            "BERT uses the whole context, and WordPiece handles word forms"
+          ]
+        },
+        {
+          "color": "red",
+          "cells": [
+            "Dropping duplicate headlines",
+            "Duplicates are kept and grouped by key",
+            "Each row is a different entity example, grouping only prevents leakage"
+          ]
+        },
+        {
+          "color": "red",
+          "cells": [
+            "Resampling the classes",
+            "Class-weighted loss on the two classifiers",
+            "Keeps all real data and still gives rare classes more weight"
+          ]
+        }
+      ]
+    },
+    {
       "type": "stats",
       "title": "Dataset: Statistical Information",
       "subtitle": "Stock News Sentiment, US financial headlines from May 28, 2009 to June 11, 2020",

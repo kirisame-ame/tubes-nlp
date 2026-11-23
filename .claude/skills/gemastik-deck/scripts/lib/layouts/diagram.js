@@ -2,6 +2,7 @@
 const { C, G, color, tint } = require("../theme");
 const { textWidthIn } = require("../fit");
 const { contentSlide, callout } = require("./frame");
+const { markRuns } = require("./data");
 
 // ------------------------------------------------------------------ pipeline
 // steps:[{num,title,value,caption,highlight}] outputs:[{from,text,dots[]}] result:"text"
@@ -195,4 +196,69 @@ function profile_cards(d, s) {
   });
 }
 
-module.exports = { pipeline, chips, flow, mapping, profile_cards };
+
+// ------------------------------------------------------------------ step_cards (numbered steps, each with an In -> Out example)
+// steps:[{title,desc,before,after,mark:[parts of `before` that get removed or changed]}]  cols (default 2)
+function step_cards(d, s) {
+  const { ui } = d;
+  const { slide, top } = contentSlide(d, s);
+  if (s.flow) return step_flow(d, s, slide, top);
+  const cols = s.cols || 2, n = s.steps.length, rows = Math.ceil(n / cols);
+  const gx = 0.3, gy = 0.2, cw = (G.cw - (cols - 1) * gx) / cols, ch = (G.bottom - top - (rows - 1) * gy) / rows;
+  s.steps.forEach((st, i) => {
+    const x = G.mx + (i % cols) * (cw + gx), y = top + Math.floor(i / cols) * (ch + gy);
+    ui.card(slide, { x, y, w: cw, h: ch, name: "Step card" });
+    ui.badge(slide, i + 1, x + 0.2, y + 0.17, 0.4, { size: 14, fill: C.primary });
+    ui.text(slide, st.title, { x: x + 0.75, y: y + 0.12, w: cw - 0.95, h: 0.32, size: 16, min: 12, bold: true, color: C.primary, valign: "middle", name: "Step title" });
+    ui.text(slide, st.desc, { x: x + 0.75, y: y + 0.45, w: cw - 0.95, h: 0.3, size: 12, min: 10, color: C.muted, valign: "middle", name: "Step description" });
+    const ly = y + 0.88, lh = (ch - 0.88 - 0.12) / 2, lab = 0.62;
+    [["In", st.before, true], ["Out", st.after, false]].forEach(([tag, text, isIn], k) => {
+      const yy = ly + k * lh;
+      ui.chip(slide, tag, x + 0.2, yy + (lh - 0.3) / 2, { size: 11, h: 0.3, fill: isIn ? C.pinkTint : C.lavender, color: isIn ? C.magenta : C.primary, pad: 0.3 });
+      ui.text(slide, "", {
+        x: x + 0.2 + lab + 0.1, y: yy, w: cw - 0.4 - lab - 0.1, h: lh, size: 13, min: 10, valign: "middle", color: isIn ? C.ink : C.primary, bold: !isIn,
+        runs: isIn ? markRuns(text, st.mark, {}) : [{ text, options: {} }], name: isIn ? "Example in" : "Example out",
+      });
+    });
+  });
+}
+
+// snake-shaped flow of step cards joined by arrows: row 1 runs left to right, the last card of row 1 points down,
+// row 2 runs right to left. Each card shows the example as In -> arrow -> Out.
+function step_flow(d, s, slide, top) {
+  const { ui } = d;
+  const cols = s.cols || 3, n = s.steps.length, rows = Math.ceil(n / cols);
+  top -= 0.1;
+  const gx = 0.6, gy = 0.45, cw = (G.cw - (cols - 1) * gx) / cols, ch = (G.bottom - top - (rows - 1) * gy) / rows;
+  const at = (i) => {
+    const r = Math.floor(i / cols), c = i % cols, col = r % 2 === 0 ? c : cols - 1 - c;
+    return { x: G.mx + col * (cw + gx), y: top + r * (ch + gy), r, col };
+  };
+  s.steps.forEach((st, i) => {
+    const { x, y } = at(i);
+    ui.card(slide, { x, y, w: cw, h: ch, name: "Step card" });
+    ui.badge(slide, i + 1, x + 0.2, y + 0.16, 0.42, { size: 15, fill: C.primary });
+    ui.text(slide, st.title, { x: x + 0.78, y: y + 0.14, w: cw - 0.95, h: 0.46, size: 17, min: 12, bold: true, color: C.primary, valign: "middle", name: "Step title" });
+    ui.text(slide, st.desc, { x: x + 0.22, y: y + 0.72, w: cw - 0.44, h: 0.5, size: 12, min: 10, color: C.muted, name: "Step description" });
+    const bodyY = y + 1.25, gapR = 0.08, rowH = (ch - 1.25 - gapR - 0.14) / 2, labW = 0.82, tx = x + 0.22 + labW + 0.1, tw = cw - 0.44 - labW - 0.1;
+    [["Before", st.before, true], ["After", st.after, false]].forEach(([tag, text, isIn], k) => {
+      const yy = bodyY + k * (rowH + gapR);
+      ui.chip(slide, tag, x + 0.22, yy + (rowH - 0.28) / 2, { size: 10, h: 0.28, fill: isIn ? C.pinkTint : C.lavender, color: isIn ? C.magenta : C.primary, pad: 0.2 });
+      ui.text(slide, "", {
+        x: tx, y: yy, w: tw, h: rowH, size: 13, min: 10, valign: "middle", color: isIn ? C.ink : C.primary, bold: !isIn,
+        runs: isIn ? markRuns(text, st.mark, {}) : [{ text, options: {} }], name: isIn ? "Example before" : "Example after",
+      });
+    });
+    if (i < n - 1) {
+      const nx = at(i + 1);
+      if (nx.r === at(i).r) {
+        const dir = nx.x > x ? 1 : -1, y0 = y + ch / 2;
+        ui.arrow(slide, dir > 0 ? x + cw + 0.06 : x - 0.06, y0, dir > 0 ? x + cw + gx - 0.06 : x - gx + 0.06, y0, { color: C.magenta, width: 2.5 });
+      } else {
+        ui.arrow(slide, x + cw / 2, y + ch + 0.05, x + cw / 2, y + ch + gy - 0.05, { color: C.magenta, width: 2.5 });
+      }
+    }
+  });
+}
+
+module.exports = { pipeline, chips, flow, mapping, profile_cards, step_cards };
